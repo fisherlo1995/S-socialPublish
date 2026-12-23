@@ -26,7 +26,7 @@ metadata:
 # S 技能 — 社交媒體媒體分發
 
 > **邊界**：S 技能只負責「發布／分發」——發布包、平台上傳、香港代理通道、GitHub 交付。
-> BGM 推薦、BGM 混音、loudnorm 音訊母帶、封面設計、`bgmCoverReport.md` 屬 **T-009 後期**（`t7-t9-tela-pipeline` 的 T9 階段），不在本技能；本技能讀取 `<分支目錄>/T-009/` 已完成的成片、封面與文案直接分發。
+> BGM 推薦、BGM 混音、loudnorm 音訊母帶、封面設計、`bgmCoverReport.md` 屬 **T-009 後期**（`T-telaPipeline` 的 T9 階段），不在本技能；本技能讀取 `<分支目錄>/T-009/` 已完成的成片、封面與文案直接分發。
 > 本技能的 `s/scripts/`、`s/references/` 是自原 `t9-tela-sound-cover` 複製的獨立副本（原 T-009 技能原封不動、仍保留其原有腳本）；腳本內少數提示文字仍寫舊路徑 `t9-tela-sound-cover/scripts/…`，在 s 技能一律用 `s/scripts/…`。
 
 ## 前置：Projects 同步（pull，不可跳）
@@ -133,7 +133,7 @@ node skills\videoSkills\t0-projectsSync\scripts\t0-sync.mjs sync --path "<produc
 - **發布安全**：不儲存密碼／Cookie／token 到檔案或版本控制；需要登入或驗證碼時交使用者手動完成。
 - **網路備援有界線**：只有 `requiresVpn=true` 的海外平台在直連失敗時才走香港通道；國內平台直連；通道只監聽 `127.0.0.1`。
 - **上傳前合規檢查**：依 `publishGuide.md` 檢查廣告法絕對化用語、BGM 授權、AI 生成／商業合作標示、品牌與肖像授權、平台規格。
-- **界線清楚**：BGM／母帶／封面／`bgmCoverReport.md` 在 T-009 後期（`t7-t9-tela-pipeline`）；本技能只做發布包、上傳、代理、GitHub 交付。
+- **界線清楚**：BGM／母帶／封面／`bgmCoverReport.md` 在 T-009 後期（`T-telaPipeline`）；本技能只做發布包、上傳、代理、GitHub 交付。
 
 ## 參考文件
 
