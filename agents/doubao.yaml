@@ -1,0 +1,7 @@
+interface:
+  display_name: "社交媒體分發"
+  short_description: "S 技能：把成片、封面與文案整理成各平台發布包，透過 YouTube API／Webhook／Chrome DevTools 上傳（海外平台可走香港 SSH SOCKS5 代理），並可做 GitHub 交付。"
+  default_prompt: "Use $s to distribute the finished video: build the platform publish pack with preparePublish.py, upload via uploadSocial.py (YouTube API / Webhook / Chrome DevTools browser automation, with hkProxy.py fallback for blocked overseas platforms), and optionally deliver artifacts to GitHub with uploadGithub.py."
+
+policy:
+  allow_implicit_invocation: true
