@@ -140,3 +140,15 @@ node skills\videoSkills\t0-projectsSync\scripts\t0-sync.mjs sync --path "<produc
 - [references/socialPublish.md](references/socialPublish.md)：平台規格、YouTube API／Webhook／Chrome DevTools 上傳流程與合規檢查。
 - [references/hkProxy.md](references/hkProxy.md)：香港伺服器 SSH SOCKS5 網路備援、`--network auto|hk|direct` 與瀏覽器代理設定。
 - [references/githubDelivery.md](references/githubDelivery.md)：GitHub 交付上傳、倉庫結構、私有倉庫認證與大型檔案注意事項。
+
+
+---
+
+## 2026-12-26 用戶鐵律｜角色參考人像只採「臉型＋五官」，其餘全部保留（G／R／T 全技能適用）
+
+用戶提供任何角色參考人像時：
+
+- **只可採用參考人物嘅臉型同五官**（臉型／眉／眼／鼻／唇）；**原有髮型、髮色、髮長、服飾、頭飾、八字鬍／長鬚、疤痕、痣、紋身、年齡感、體型、姿態、道具、背景、構圖全部保留**。
+- 不得因參考人像而剪短髮、改髮型、剃鬚、去疤、換服裝或重造整套造型；除非用戶另外明確指定要改某項。
+- 有原角色圖時用「原角色圖／原設定＋參考人像」雙層參考；提示詞明寫「只採參考圖臉型與五官；保留原髮型／服飾／鬚髮／疤痕等」，負面列「短髮、無鬚、剃鬚、改髮型、改服飾」；各階段對應 JSON 寫 referenceScope:"face_shape_and_features_only"、editScope 寫清只改臉型五官其餘原樣保留；characterLock 保留原鬚髮、疤痕、髮型、年齡感等錨點。
+- 本規則適用於 G、R、T 全系列及所有技能：角色形象圖／劇照、角色設定圖、四視圖、TELA 角色參考、優化提示詞、資產檢查均不得違反。
