@@ -278,7 +278,7 @@ def main() -> int:
     packages = [build_platform_package(platform, PLATFORMS[platform], base, out_dir) for platform in requested]
 
     manifest = {
-        "skill": "v9-tela-sound-cover",
+        "skill": "s-socialpublish",
         "createdAt": datetime.now().isoformat(timespec="seconds"),
         "video": video_info,
         "cover": str(cover) if cover else None,
@@ -312,7 +312,7 @@ def main() -> int:
         "", "## 網路備援（香港伺服器）", "",
         "- 標記 `requiresVpn=true` 的平台（YouTube／Facebook／Instagram／TikTok）在本地網路可能被阻斷。",
         "- API 上傳（YouTube／Webhook）：`uploadSocial.py --network auto` 會先探測直連，失敗時自動經香港 SSH SOCKS5 通道（`hkProxy.py`）重試。",
-        "- 瀏覽器上傳：先執行 `py -3 v9-tela-sound-cover/scripts/hkProxy.py start`，再讓 Chrome 以 `--proxy-server=\"socks5://127.0.0.1:10808\"` 啟動並開啟 uploadUrl；完成後可 `hkProxy.py stop`。",
+        "- 瀏覽器上傳：先執行 `py -3 S-socialPublish/scripts/hkProxy.py start`，再讓 Chrome 以 `--proxy-server=\"socks5://127.0.0.1:10808\"` 啟動並開啟 uploadUrl；完成後可 `hkProxy.py stop`。",
         "- 抖音／小紅書／視頻號／B站為國內平台，請保持直連，不需要走香港代理。", "",
         "## 瀏覽器上傳流程（Chrome DevTools MCP）", "",
         "1. 先以 `uploadSocial.py --platform <平台> --dryRun` 檢查發布包與任務。",

@@ -27,7 +27,7 @@ metadata:
 
 > **邊界**：S 技能只負責「發布／分發」——發布包、平台上傳、香港代理通道、GitHub 交付。
 > BGM 推薦、BGM 混音、loudnorm 音訊母帶、封面設計、`bgmCoverReport.md` 屬 **T-009 後期**（`T-telaPipeline` 的 T9 階段），不在本技能；本技能讀取 `<分支目錄>/T-009/` 已完成的成片、封面與文案直接分發。
-> 本技能的 `s/scripts/`、`s/references/` 是自原 `v9-tela-sound-cover` 複製的獨立副本（原 T-009 技能原封不動、仍保留其原有腳本）；腳本內少數提示文字仍寫舊路徑 `v9-tela-sound-cover/scripts/…`，在 s 技能一律用 `s/scripts/…`。
+> 本技能的 `scripts/`、`references/` 为独立副本；后期（BGM／混音／封面／文案）由 T 技能 `T-telaPipeline` 提供，社媒发布（preparePublish／uploadSocial／uploadGithub）由 S 技能自己提供。
 
 ## 前置：Projects 同步（pull，不可跳）
 

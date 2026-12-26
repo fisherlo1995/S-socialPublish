@@ -354,7 +354,7 @@ def main() -> int:
             uploaded_files.append({"relative": item["relative"], "path": target.relative_to(repo_dir).as_posix(), "sizeBytes": target.stat().st_size})
         manifest_path = dest_root / "deliveryManifest.json"
         manifest_path.write_text(json.dumps({
-            "skill": "v9-tela-sound-cover", "createdAt": datetime.now().isoformat(timespec="seconds"),
+            "skill": "s-socialpublish", "createdAt": datetime.now().isoformat(timespec="seconds"),
             "repo": repo["display"], "branch": branch, "targetDir": target_dir,
             "video": str(args.video.resolve()), "files": uploaded_files, "warnings": warnings,
         }, ensure_ascii=False, indent=2), encoding="utf-8")
