@@ -33,7 +33,7 @@ metadata:
 
 ```powershell
 # cwd = D:\Los-TELA-WebUI-Windows
-node skills\videoSkills\t0-projectsSync\scripts\t0-sync.mjs pull
+node skills\videoSkills\v0-projectsSync\scripts\v0-sync.mjs pull
 ```
 
 `ok:true` 才開始；`ok:false` 如實報告並解決，未同步不得開始。
@@ -121,7 +121,7 @@ py -3 s/scripts/uploadGithub.py \
 
 ```powershell
 # cwd = D:\Los-TELA-WebUI-Windows
-node skills\videoSkills\t0-projectsSync\scripts\t0-sync.mjs sync --path "<productSlug>/<videoSlug>/V-009" --message "V-009：<productSlug>/<videoSlug> 社交媒體分發"
+node skills\videoSkills\v0-projectsSync\scripts\v0-sync.mjs sync --path "<productSlug>/<videoSlug>/V-009" --message "V-009：<productSlug>/<videoSlug> 社交媒體分發"
 ```
 
 `ok:true` 且 `pushed:true` 才算同步成功（附 commit 短碼／commitUrl）；未同步如實報告。
