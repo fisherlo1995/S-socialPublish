@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""T-009 香港伺服器網路備援工具（繁體中文註釋）
+"""V-009 香港伺服器網路備援工具（繁體中文註釋）
 
 用途：
 - 當 YouTube／Facebook／Instagram／TikTok／Google 等海外平台在本地網路被阻斷或連線失敗時，
   透過已設定的香港伺服器（SSH）建立本機 SOCKS5 通道（ssh -D，只監聽 127.0.0.1），
-  讓 T-009 的上傳腳本與瀏覽器改走香港伺服器出網。
+  讓 V-009 的上傳腳本與瀏覽器改走香港伺服器出網。
 - 同時提供純標準庫 SOCKS5 opener 給 uploadSocial.py 使用，無須額外套件。
 
 設定（優先序由高到低）：
@@ -509,7 +509,7 @@ def cmd_exec(cfg: dict[str, Any], command: list[str]) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="T-009 香港伺服器網路備援：SSH SOCKS5 通道管理與連線測試。")
+    parser = argparse.ArgumentParser(description="V-009 香港伺服器網路備援：SSH SOCKS5 通道管理與連線測試。")
     sub = parser.add_subparsers(dest="command")
     sub.add_parser("status", help="顯示通道狀態（JSON）")
     sub.add_parser("start", help="啟動 SSH SOCKS5 通道")

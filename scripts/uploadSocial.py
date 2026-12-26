@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""T-009 社交媒體上傳工具（繁體中文註釋）
+"""V-009 社交媒體上傳工具（繁體中文註釋）
 
 支援：
 - YouTube Data API v3：使用環境變數 YOUTUBE_ACCESS_TOKEN（OAuth，需 youtube.upload scope）上傳影片與封面。
@@ -294,7 +294,7 @@ def build_browser_task(package: dict[str, Any], manifest: dict[str, Any], proxy_
 
 def main() -> int:
     configure_utf8()
-    parser = argparse.ArgumentParser(description="T-009 社交媒體上傳：YouTube API／Webhook／瀏覽器任務產生；支援香港伺服器網路備援。")
+    parser = argparse.ArgumentParser(description="V-009 社交媒體上傳：YouTube API／Webhook／瀏覽器任務產生；支援香港伺服器網路備援。")
     parser.add_argument("--manifest", type=Path, required=True, help="publishManifest.json 路徑")
     parser.add_argument("--platform", default="all", help="平台列表（逗號分隔）或 all")
     parser.add_argument("--dryRun", action="store_true", help="只列印計畫與瀏覽器任務，不實際上傳")
@@ -364,7 +364,7 @@ def main() -> int:
 
     if browser_tasks:
         (out_dir / "browserTasks.json").write_text(json.dumps({"createdAt": datetime.now().isoformat(timespec="seconds"), "tasks": browser_tasks}, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"[T-009] 瀏覽器任務：{out_dir / 'browserTasks.json'}")
+        print(f"[V-009] 瀏覽器任務：{out_dir / 'browserTasks.json'}")
     (out_dir / "uploadResults.json").write_text(json.dumps({
         "createdAt": datetime.now().isoformat(timespec="seconds"),
         "dryRun": args.dryRun,
@@ -372,7 +372,7 @@ def main() -> int:
         "networkEvents": router.events,
         "results": results,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[T-009] 上傳結果：{out_dir / 'uploadResults.json'}")
+    print(f"[V-009] 上傳結果：{out_dir / 'uploadResults.json'}")
     return 0
 
 
