@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""V-009 GitHub 專案更新工具（繁體中文註釋）
+"""T-009 GitHub 專案更新工具（繁體中文註釋）
 
 預設「專案更新模式」：把提示詞所在專案（例如 E:/projects/kuFeiShaCharger）的
-videos/V-007、videos/V-008、videos/V-009 同步更新到 GitHub 專案倉庫（commit + push）。
+videos/T-007、videos/T-008、videos/T-009 同步更新到 GitHub 專案倉庫（commit + push）。
 可選「交付模式」：--targetDir 指定資料夾，上傳指定影片／報告／封面／額外檔案。
 
 支援私有倉庫，使用本機 gh／git 認證；不儲存 token。
@@ -26,8 +26,8 @@ from typing import Any
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parents[1]
 REPORT_EXTENSIONS = {".md", ".json", ".html", ".txt"}
-# 新目錄結構：<分支目錄>/V-007、V-008、V-009；舊結構 videos/T-00X 仍支援 fallback
-DEFAULT_SYNC_DIRS = ["V-007", "V-008", "V-009"]
+# 新目錄結構：<分支目錄>/T-007、T-008、T-009；舊結構 videos/T-00X 仍支援 fallback
+DEFAULT_SYNC_DIRS = ["T-007", "T-008", "T-009"]
 
 
 def configure_utf8() -> None:
@@ -151,7 +151,7 @@ def ensure_git_identity(repo_dir: Path) -> None:
     name = run_cmd(["git", "-C", str(repo_dir), "config", "user.name"], check=False).stdout.strip()
     email = run_cmd(["git", "-C", str(repo_dir), "config", "user.email"], check=False).stdout.strip()
     if not name:
-        run_cmd(["git", "-C", str(repo_dir), "config", "user.name", "V-009 Tela Delivery"], check=True)
+        run_cmd(["git", "-C", str(repo_dir), "config", "user.name", "T-009 Tela Delivery"], check=True)
     if not email:
         run_cmd(["git", "-C", str(repo_dir), "config", "user.email", "t009-delivery@users.noreply.github.com"], check=True)
 
@@ -213,7 +213,7 @@ def collect_dir_files(root: Path, rel_dirs: list[str]) -> list[dict[str, Any]]:
         if item["sizeBytes"] > 95 * 1024 * 1024:
             raise RuntimeError(f"檔案 {item['relative']} 大小 {item['sizeBytes']/1024/1024:.1f} MB，超過 GitHub 單檔 100MB 限制；請改用 Git LFS 或 GitHub Release。")
     if total > 900 * 1024 * 1024:
-        warnings.append(f"同步檔案總大小約 {total/1024/1024:.1f} MB，倉庫可能過大；建議只保留必要的 V-007／V-008／V-009 產物。")
+        warnings.append(f"同步檔案總大小約 {total/1024/1024:.1f} MB，倉庫可能過大；建議只保留必要的 T-007／T-008／T-009 產物。")
     return files, warnings
 
 
@@ -286,14 +286,14 @@ def commit_and_push(repo_dir: Path, paths_to_add: list[str], message: str, branc
 
 def main() -> int:
     configure_utf8()
-    parser = argparse.ArgumentParser(description="V-009 GitHub 更新：預設同步分支目錄下的 V-007、V-008、V-009（舊結構為 videos/T-00X）到 GitHub；--targetDir 可改用交付模式。")
+    parser = argparse.ArgumentParser(description="T-009 GitHub 更新：預設同步分支目錄下的 T-007、T-008、T-009（舊結構為 videos/T-00X）到 GitHub；--targetDir 可改用交付模式。")
     parser.add_argument("--repo", required=True, help="GitHub 倉庫 owner/repo 或 URL（例如 fisherlo1995/kuFeiShaCharger 或 /tree/main/alienScience60s）")
     parser.add_argument("--projectDir", type=Path, help="本機分支／輸出根目錄（例如 E:/projects/kuFeiShaCharger/alienScience60s）；預設由影片／報告路徑推斷")
     parser.add_argument("--video", type=Path, help="成片路徑（交付模式必填；專案更新模式僅用於推斷專案）")
     parser.add_argument("--report", type=Path, action="append", help="交付模式：報告檔案或目錄（可重複）")
     parser.add_argument("--cover", type=Path, action="append", help="交付模式：封面圖（可重複）")
     parser.add_argument("--include", type=Path, action="append", help="交付模式：額外檔案或目錄（可重複）")
-    parser.add_argument("--syncDirs", default=",".join(DEFAULT_SYNC_DIRS), help="專案更新模式要同步的相對目錄，預設 V-007,V-008,V-009（舊結構自動 fallback videos/T-00X）")
+    parser.add_argument("--syncDirs", default=",".join(DEFAULT_SYNC_DIRS), help="專案更新模式要同步的相對目錄，預設 T-007,T-008,T-009（舊結構自動 fallback videos/T-00X）")
     parser.add_argument("--targetDir", default="", help="交付模式：倉庫內目標資料夾；提供此選項即改用交付模式")
     parser.add_argument("--branch", default="", help="目標分支；預設倉庫目前分支")
     parser.add_argument("--message", default="", help="commit 訊息")
@@ -314,7 +314,7 @@ def main() -> int:
         if args.video:
             delivery_mode = True
         else:
-            raise RuntimeError("找不到專案根目錄：請提供 --projectDir，或用 --video／--report 指向專案內的 V-007／V-008／V-009 檔案")
+            raise RuntimeError("找不到專案根目錄：請提供 --projectDir，或用 --video／--report 指向專案內的 T-007／T-008／T-009 檔案")
 
     if delivery_mode:
         if not args.video:
@@ -324,7 +324,7 @@ def main() -> int:
         if target_dir.startswith("/") or ".." in Path(target_dir).parts:
             raise RuntimeError("--targetDir 必須是倉庫內的相對路徑，且不可包含 ..")
         files, warnings = collect_delivery_files(args)
-        message = args.message.strip() or f"Add V-009 delivery: {args.video.stem}"
+        message = args.message.strip() or f"Add T-009 delivery: {args.video.stem}"
         plan = {
             "mode": "delivery",
             "repo": repo["display"],
@@ -368,11 +368,11 @@ def main() -> int:
         }
         if args.result:
             args.result.resolve().write_text(json.dumps(result_payload, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"[V-009] GitHub 交付完成：{repo['display']} @ {branch}；目標 {target_dir}")
+        print(f"[T-009] GitHub 交付完成：{repo['display']} @ {branch}；目標 {target_dir}")
         print(json.dumps(result_payload, ensure_ascii=False, indent=2))
         return 0
 
-    # 專案更新模式：同步分支目錄下的 V-007、V-008、V-009（舊結構 fallback videos/T-00X）到專案倉庫
+    # 專案更新模式：同步分支目錄下的 T-007、T-008、T-009（舊結構 fallback videos/T-00X）到專案倉庫
     assert project_dir is not None
     sync_dirs = [item.strip().replace("\\", "/").strip("/") for item in args.syncDirs.split(",") if item.strip()]
     # 預設同步清單在新結構找不到時，改用舊結構 videos/T-00X
@@ -382,16 +382,16 @@ def main() -> int:
             sync_dirs = legacy
     files, warnings = collect_dir_files(project_dir, sync_dirs)
     if not files:
-        raise RuntimeError(f"專案 {project_dir} 沒有可同步的 V-007／V-008／V-009 產物（{', '.join(sync_dirs)}）")
+        raise RuntimeError(f"專案 {project_dir} 沒有可同步的 T-007／T-008／T-009 產物（{', '.join(sync_dirs)}）")
     if args.report or args.cover or args.include:
-        warnings.append("專案更新模式會同步 V-007／V-008／V-009（或 videos/T-00X）；--report／--cover／--include 僅在 --targetDir 交付模式使用，已忽略。")
+        warnings.append("專案更新模式會同步 T-007／T-008／T-009（或 videos/T-00X）；--report／--cover／--include 僅在 --targetDir 交付模式使用，已忽略。")
     # 專案目錄可能是 git 倉庫內的分支目錄（例如 kuFeiShaCharger/alienScience60s），需保留倉庫內相對前綴
     git_root = project_dir
     while git_root.parent != git_root and not exists_git(git_root):
         git_root = git_root.parent
     has_git = exists_git(git_root)
     rel_prefix = project_dir.relative_to(git_root).as_posix() if has_git and project_dir != git_root else ""
-    message = args.message.strip() or f"Update V-007/V-008/V-009 artifacts for {project_dir.name}"
+    message = args.message.strip() or f"Update T-007/T-008/T-009 artifacts for {project_dir.name}"
     plan = {
         "mode": "projectUpdate",
         "repo": repo["display"],
@@ -418,10 +418,10 @@ def main() -> int:
         branch = args.branch.strip() or current_branch(repo_dir) or "main"
         if current_branch(repo_dir) != branch:
             run_cmd(["git", "-C", str(repo_dir), "checkout", "-B", branch], check=True)
-        print(f"[V-009] 直接更新本機專案倉庫：{repo_dir} @ {branch}（分支目錄前綴：{rel_prefix or '（倉庫根）'}）")
+        print(f"[T-009] 直接更新本機專案倉庫：{repo_dir} @ {branch}（分支目錄前綴：{rel_prefix or '（倉庫根）'}）")
     else:
         repo_dir, branch = ensure_repo_clone(repo, args.branch or None, args.cloneDir)
-        print(f"[V-009] 透過快取 clone 更新：{repo_dir} @ {branch}（分支目錄前綴：{rel_prefix or '（倉庫根）'}）")
+        print(f"[T-009] 透過快取 clone 更新：{repo_dir} @ {branch}（分支目錄前綴：{rel_prefix or '（倉庫根）'}）")
         for rel in sync_dirs:
             source = project_dir / rel
             if not source.is_dir():
@@ -442,11 +442,11 @@ def main() -> int:
     }
     if args.result:
         args.result.resolve().write_text(json.dumps(result_payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[V-009] GitHub 專案更新完成：{repo['display']} @ {branch}")
-    print(f"[V-009] 更新目錄：{', '.join(paths_to_add)}；Commit：{commit}")
+    print(f"[T-009] GitHub 專案更新完成：{repo['display']} @ {branch}")
+    print(f"[T-009] 更新目錄：{', '.join(paths_to_add)}；Commit：{commit}")
     for rel, url in tree_urls.items():
         if url:
-            print(f"[V-009] {rel}：{url}")
+            print(f"[T-009] {rel}：{url}")
     print(json.dumps(result_payload, ensure_ascii=False, indent=2))
     return 0
 

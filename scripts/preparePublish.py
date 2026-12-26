@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""V-009 社交媒體發布包準備工具（繁體中文註釋）
+"""T-009 社交媒體發布包準備工具（繁體中文註釋）
 
 把成片、封面、標題、描述與標籤整理成各平台可用的發布包：
 - 驗證影片比例／時長／大小與平台限制
@@ -88,8 +88,8 @@ def find_project_root(candidates: list[Path | None]) -> Path | None:
     """從影片／封面路徑往上尋找輸出根目錄。
 
     新目錄結構：<repo>/<分支目錄>/T-00x/... → 回傳分支目錄（例如 alienScience60s），
-    發布包存到 <分支目錄>/V-009/publish。
-    舊目錄結構：<專案>/videos/T-00x/... → 回傳 videos 目錄，發布包存到 videos/V-009/publish。
+    發布包存到 <分支目錄>/T-009/publish。
+    舊目錄結構：<專案>/videos/T-00x/... → 回傳 videos 目錄，發布包存到 videos/T-009/publish。
     """
     for candidate in candidates:
         if not candidate:
@@ -237,14 +237,14 @@ def build_platform_package(platform: str, spec: dict[str, Any], base: dict[str, 
 
 def main() -> int:
     configure_utf8()
-    parser = argparse.ArgumentParser(description="V-009 社交媒體發布包準備：驗證規格、產生各平台標題／描述／Hashtag／封面與上傳指南。")
+    parser = argparse.ArgumentParser(description="T-009 社交媒體發布包準備：驗證規格、產生各平台標題／描述／Hashtag／封面與上傳指南。")
     parser.add_argument("--video", type=Path, required=True, help="成片影片路徑")
     parser.add_argument("--cover", type=Path, help="封面圖路徑")
     parser.add_argument("--title", required=True, help="主標題")
     parser.add_argument("--description", default="", help="描述／文案")
     parser.add_argument("--tags", default="", help="標籤，逗號或空格分隔")
     parser.add_argument("--platforms", default="douyin,xiaohongshu,wechatChannels,bilibili,youtube,tiktok,instagram", help="平台列表，逗號分隔")
-    parser.add_argument("--outDir", type=Path, help="發布包輸出目錄；預設若在專案內則為 <分支目錄>/V-009/publish（舊結構為 <專案>/videos/V-009/publish），否則影片同層 publish/")
+    parser.add_argument("--outDir", type=Path, help="發布包輸出目錄；預設若在專案內則為 <分支目錄>/T-009/publish（舊結構為 <專案>/videos/T-009/publish），否則影片同層 publish/")
     parser.add_argument("--projectDir", type=Path, help="分支／輸出根目錄（例如 E:/projects/kuFeiShaCharger/alienScience60s）；預設由影片／封面路徑自動推斷")
     args = parser.parse_args()
 
@@ -258,7 +258,7 @@ def main() -> int:
     if args.outDir:
         out_dir = args.outDir.resolve()
     elif project_dir:
-        out_dir = project_dir / "V-009" / "publish"
+        out_dir = project_dir / "T-009" / "publish"
     else:
         out_dir = video_path.parent / "publish"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -297,7 +297,7 @@ def main() -> int:
     (out_dir / "publishManifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
     guide_lines = [
-        "# V-009 社交媒體發布指南", "",
+        "# T-009 社交媒體發布指南", "",
         f"- 影片：`{video_info['path']}`（{video_info['width']}×{video_info['height']}，{video_info['duration']}s，{video_info['sizeMb']} MB）",
         f"- 封面：`{cover or '（未提供）'}`",
         f"- 主標題：{base['title']}",
@@ -327,8 +327,8 @@ def main() -> int:
         guide_lines.append(f"- {note}")
     (out_dir / "publishGuide.md").write_text("\n".join(guide_lines), encoding="utf-8")
 
-    print(f"[V-009] 發布包：{out_dir}")
-    print(f"[V-009] 平台：{', '.join(pkg['platformName'] for pkg in packages)}")
+    print(f"[T-009] 發布包：{out_dir}")
+    print(f"[T-009] 平台：{', '.join(pkg['platformName'] for pkg in packages)}")
     for pkg in packages:
         if pkg["warnings"]:
             print(f"[warn] {pkg['platformName']}：{'；'.join(pkg['warnings'])}")

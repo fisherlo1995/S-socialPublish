@@ -1,6 +1,6 @@
 # S 技能 — 社交媒體發布指南
 
-> 把 V-007/V-008/V-009 產出的成片、封面與文案整理成平台發布包，再透過官方 API、Webhook 或 Chrome DevTools 瀏覽器自動化上傳。
+> 把 T-007/T-008/T-009 產出的成片、封面與文案整理成平台發布包，再透過官方 API、Webhook 或 Chrome DevTools 瀏覽器自動化上傳。
 
 ## 1. 流程
 
@@ -106,7 +106,7 @@ POST JSON：`{ manifest, package, dryRun }`；適合 n8n／Make／自建服務�
 
 ### D. 網路問題：香港伺服器備援
 
-YouTube／Facebook／Instagram／TikTok 等海外平台在本地網路可能被阻斷。V-009 的處理方式（詳見 [hkProxy.md](hkProxy.md)）：
+YouTube／Facebook／Instagram／TikTok 等海外平台在本地網路可能被阻斷。T-009 的處理方式（詳見 [hkProxy.md](hkProxy.md)）：
 
 1. 先執行 `py -3 s/scripts/hkProxy.py test` 確認直連與香港代理狀態。
 2. **API 上傳**：`uploadSocial.py` 預設 `--network auto`，直連探測失敗或連線中途失敗時，自動 `hkProxy.ensure_tunnel()`（SSH `-D 127.0.0.1:10808` 到香港伺服器 `43.161.227.73`）並經 `socks5h://127.0.0.1:10808` 重試；結果記入 `uploadResults.json` 的 `networkEvents`／`results[].network`。也可 `--network hk` 強制走香港，或 `--proxy` 自訂代理。

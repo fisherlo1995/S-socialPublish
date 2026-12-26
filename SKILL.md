@@ -2,7 +2,7 @@
 name: S-socialPublish
 display_name: "社交媒體分發"
 version: 1.0.0
-description: S 技能 — 社交媒體媒體分發（由 V-009 的發布部分獨立出來的技能）：把成片、封面、標題／描述／標籤整理成各平台發布包（preparePublish.py），透過 YouTube Data API／Webhook／Chrome DevTools 瀏覽器自動化上傳（uploadSocial.py），海外平台直連失敗時經香港伺服器 SSH SOCKS5 通道（hkProxy.py），並可用 uploadGithub.py 做 GitHub 交付。當使用者提到社交媒體發布、發布包、上傳影片、YouTube 上傳、抖音／小紅書／視頻號／B站／TikTok／Instagram／Facebook 發布、香港代理、GitHub 交付、publishManifest 或 S 技能時使用。
+description: S 技能 — 社交媒體媒體分發（由 T-009 的發布部分獨立出來的技能）：把成片、封面、標題／描述／標籤整理成各平台發布包（preparePublish.py），透過 YouTube Data API／Webhook／Chrome DevTools 瀏覽器自動化上傳（uploadSocial.py），海外平台直連失敗時經香港伺服器 SSH SOCKS5 通道（hkProxy.py），並可用 uploadGithub.py 做 GitHub 交付。當使用者提到社交媒體發布、發布包、上傳影片、YouTube 上傳、抖音／小紅書／視頻號／B站／TikTok／Instagram／Facebook 發布、香港代理、GitHub 交付、publishManifest 或 S 技能時使用。
 allowed-tools:
   - Read
   - Write
@@ -26,8 +26,8 @@ metadata:
 # S 技能 — 社交媒體媒體分發
 
 > **邊界**：S 技能只負責「發布／分發」——發布包、平台上傳、香港代理通道、GitHub 交付。
-> BGM 推薦、BGM 混音、loudnorm 音訊母帶、封面設計、`bgmCoverReport.md` 屬 **V-009 後期**（`T-telaPipeline` 的 T9 階段），不在本技能；本技能讀取 `<分支目錄>/V-009/` 已完成的成片、封面與文案直接分發。
-> 本技能的 `s/scripts/`、`s/references/` 是自原 `v9-tela-sound-cover` 複製的獨立副本（原 V-009 技能原封不動、仍保留其原有腳本）；腳本內少數提示文字仍寫舊路徑 `v9-tela-sound-cover/scripts/…`，在 s 技能一律用 `s/scripts/…`。
+> BGM 推薦、BGM 混音、loudnorm 音訊母帶、封面設計、`bgmCoverReport.md` 屬 **T-009 後期**（`T-telaPipeline` 的 T9 階段），不在本技能；本技能讀取 `<分支目錄>/T-009/` 已完成的成片、封面與文案直接分發。
+> 本技能的 `s/scripts/`、`s/references/` 是自原 `v9-tela-sound-cover` 複製的獨立副本（原 T-009 技能原封不動、仍保留其原有腳本）；腳本內少數提示文字仍寫舊路徑 `v9-tela-sound-cover/scripts/…`，在 s 技能一律用 `s/scripts/…`。
 
 ## 前置：Projects 同步（pull，不可跳）
 
@@ -42,17 +42,17 @@ node skills\videoSkills\v0-projectsSync\scripts\v0-sync.mjs pull
 
 ```bash
 py -3 s/scripts/preparePublish.py \
-  --video "<分支目錄>/V-009/<最終母帶>.mp4" \
-  --cover "<分支目錄>/V-009/covers/cover_impact_9x16.jpg" \
+  --video "<分支目錄>/T-009/<最終母帶>.mp4" \
+  --cover "<分支目錄>/T-009/covers/cover_impact_9x16.jpg" \
   --title "主標題" \
   --description "描述文案" \
   --tags "標籤1,標籤2,標籤3" \
   --platforms douyin,xiaohongshu,wechatChannels,bilibili,youtube,facebook,tiktok,instagram
 ```
 
-- `--video`：最終母帶（V-009 內 mixBgm／masterAudio 的輸出；未有 BGM 則用超分母版 `V-007/master_upscale.mp4`）。
-- `--cover`：V-009 封面（各平台比例可分別指定；省略時用預設）。
-- 預設輸出到 `<分支目錄>/V-009/publish/`（舊結構 `<專案>/videos/V-009/publish/`；非專案模式為影片同層 `publish/`）：
+- `--video`：最終母帶（T-009 內 mixBgm／masterAudio 的輸出；未有 BGM 則用超分母版 `T-007/master_upscale.mp4`）。
+- `--cover`：T-009 封面（各平台比例可分別指定；省略時用預設）。
+- 預設輸出到 `<分支目錄>/T-009/publish/`（舊結構 `<專案>/videos/T-009/publish/`；非專案模式為影片同層 `publish/`）：
   `publishManifest.json`、`publishGuide.md`、各平台 `<platform>/metadata.json`、`caption.txt`、封面副本、平台限制警告；每個平台標記 `requiresVpn`（YouTube／Facebook／Instagram／TikTok 為 `true`）。
 - 完整平台規格見 [references/socialPublish.md](references/socialPublish.md)。
 
@@ -108,20 +108,20 @@ py -3 s/scripts/hkProxy.py stop
 py -3 s/scripts/uploadGithub.py \
   --repo "https://github.com/<owner>/<repo>/tree/main/<videoSlug>" \
   --projectDir "E:/projects/<productSlug>/<videoSlug>" \
-  --message "Update V-007/V-008/V-009 artifacts"
+  --message "Update T-007/T-008/T-009 artifacts"
 ```
 
-- 預設專案更新模式把 `<videoSlug>/V-007`、`V-008`、`V-009` 同步更新到該專案倉庫；先 `--dryRun` 檢查檔案清單與大小；單檔接近 100MB 會中止並提示改用 Git LFS。
+- 預設專案更新模式把 `<videoSlug>/T-007`、`T-008`、`T-009` 同步更新到該專案倉庫；先 `--dryRun` 檢查檔案清單與大小；單檔接近 100MB 會中止並提示改用 Git LFS。
 - 上傳後回報 `commit`、`updatedDirs`、`treeUrls`；未登入或 push 失敗要如實報告，不可把 token 寫入檔案。
 
 ## 步驟 4：發布報告與 Projects 同步
 
-1. 寫 `<branch>/V-009/publish/publishReport.md`（或更新 `V-009/bgmCoverReport.md` 的「社交媒體發布」「GitHub 交付」章節）：平台、標題／描述／Hashtags、上傳方式、貼文 URL／狀態、**網路路線（直連／香港代理與切換原因）**、GitHub commit／treeUrl、未完成項目與限制。
-2. 立即同步 `V-009` 到 Projects 倉庫：
+1. 寫 `<branch>/T-009/publish/publishReport.md`（或更新 `T-009/bgmCoverReport.md` 的「社交媒體發布」「GitHub 交付」章節）：平台、標題／描述／Hashtags、上傳方式、貼文 URL／狀態、**網路路線（直連／香港代理與切換原因）**、GitHub commit／treeUrl、未完成項目與限制。
+2. 立即同步 `T-009` 到 Projects 倉庫：
 
 ```powershell
 # cwd = D:\Los-TELA-WebUI-Windows
-node skills\videoSkills\v0-projectsSync\scripts\v0-sync.mjs sync --path "<productSlug>/<videoSlug>/V-009" --message "V-009：<productSlug>/<videoSlug> 社交媒體分發"
+node skills\videoSkills\v0-projectsSync\scripts\v0-sync.mjs sync --path "<productSlug>/<videoSlug>/T-009" --message "T-009：<productSlug>/<videoSlug> 社交媒體分發"
 ```
 
 `ok:true` 且 `pushed:true` 才算同步成功（附 commit 短碼／commitUrl）；未同步如實報告。
@@ -133,7 +133,7 @@ node skills\videoSkills\v0-projectsSync\scripts\v0-sync.mjs sync --path "<produc
 - **發布安全**：不儲存密碼／Cookie／token 到檔案或版本控制；需要登入或驗證碼時交使用者手動完成。
 - **網路備援有界線**：只有 `requiresVpn=true` 的海外平台在直連失敗時才走香港通道；國內平台直連；通道只監聽 `127.0.0.1`。
 - **上傳前合規檢查**：依 `publishGuide.md` 檢查廣告法絕對化用語、BGM 授權、AI 生成／商業合作標示、品牌與肖像授權、平台規格。
-- **界線清楚**：BGM／母帶／封面／`bgmCoverReport.md` 在 V-009 後期（`T-telaPipeline`）；本技能只做發布包、上傳、代理、GitHub 交付。
+- **界線清楚**：BGM／母帶／封面／`bgmCoverReport.md` 在 T-009 後期（`T-telaPipeline`）；本技能只做發布包、上傳、代理、GitHub 交付。
 
 ## 參考文件
 
