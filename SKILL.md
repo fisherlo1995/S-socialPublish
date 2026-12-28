@@ -41,19 +41,21 @@ node skills\videoSkills\v0-projectsSync\scripts\v0-sync.mjs pull
 ## 步驟 1：準備發布包
 
 ```bash
-py -3 s/scripts/preparePublish.py \
-  --video "<分支目錄>/T-009/<最終母帶>.mp4" \
-  --cover "<分支目錄>/T-009/covers/cover_impact_9x16.jpg" \
+py -3 skills/S-socialPublish/scripts/preparePublish.py \
+  --video "<分支目錄>/T-009/final_master.mp4" \
+  --cover "<分支目錄>/T-009/covers/cover_faceoff_9x16_trad.jpg" \
   --title "主標題" \
   --description "描述文案" \
-  --tags "標籤1,標籤2,標籤3" \
+  --tags "#tag1 #tag2 #tag3 #tag4 #tag5" \
   --platforms douyin,xiaohongshu,wechatChannels,bilibili,youtube,facebook,tiktok,instagram
 ```
 
-- `--video`：最終母帶（T-009 內 mixBgm／masterAudio 的輸出；未有 BGM 則用超分母版 `T-007/master_upscale.mp4`）。
+- **實際參數**：`--video`（必填）、`--cover`（必填）、`--title`（必填）、`--description`、`--tags`（逗號或空格分隔，5 個＝3 蹭熱度＋2 品牌／店鋪／產品）、`--platforms`、`--outDir`、`--projectDir`；**沒有 `--copyBrief` 參數**。T-009 的 `copyBrief.json` 要由呼叫方讀出 `title`／正文／5 個 hashtags 逐項傳入。
+- `--video`：最終成片；**若 T-009 無 BGM 分支，final_master.mp4 是超分母版 `T-007/master_upscale.mp4` 的原樣複製（未混音／未母帶）**。
 - `--cover`：T-009 封面（各平台比例可分別指定；省略時用預設）。
 - 預設輸出到 `<分支目錄>/T-009/publish/`（舊結構 `<專案>/videos/T-009/publish/`；非專案模式為影片同層 `publish/`）：
   `publishManifest.json`、`publishGuide.md`、各平台 `<platform>/metadata.json`、`caption.txt`、封面副本、平台限制警告；每個平台標記 `requiresVpn`（YouTube／Facebook／Instagram／TikTok 為 `true`）。
+- **成片改版／移除 BGM 後必須重建發布包**：重跑 `preparePublish.py` 指向新的 `final_master.mp4`／封面；逐平台檢查 `metadata.json`、`caption.txt`、`publishManifest.json` 不再殘留舊 BGM 曲名、作者、CC BY attribution、素材來源或舊成片 hash／URL；不得只改 T-009 文案卻留舊 publish 包。
 - 完整平台規格見 [references/socialPublish.md](references/socialPublish.md)。
 
 ## 步驟 2：上傳
@@ -132,7 +134,8 @@ node skills\videoSkills\v0-projectsSync\scripts\v0-sync.mjs sync --path "<produc
 - **不捏造上傳結果**：未登入、未發佈就標「待上傳／待登入」；所有結果要有 API 回傳或貼文 URL 作證。
 - **發布安全**：不儲存密碼／Cookie／token 到檔案或版本控制；需要登入或驗證碼時交使用者手動完成。
 - **網路備援有界線**：只有 `requiresVpn=true` 的海外平台在直連失敗時才走香港通道；國內平台直連；通道只監聽 `127.0.0.1`。
-- **上傳前合規檢查**：依 `publishGuide.md` 檢查廣告法絕對化用語、BGM 授權、AI 生成／商業合作標示、品牌與肖像授權、平台規格。
+- **上傳前合規檢查**：依 `publishGuide.md` 檢查廣告法絕對化用語、BGM 授權、AI 生成／商業合作標示、品牌與肖像授權、平台規格；**若最終成片已移除 BGM，所有平台文案／description／metadata 不得殘留任何 BGM 曲名、作者、CC BY attribution 或素材庫來源**；舊 `final_bgm.mp4` 不得作為上傳檔。
+- **版本重建（2026-12-29 fullPowerCharger 教訓）**：T-009 成片由「有 BGM 混音版」改回「無 BGM 超分母版」後，必須重跑 `preparePublish.py` 指向新 `final_master.mp4` 與新封面（如去眼鏡修正版），重建全部平台子目錄；報告與 manifest 的檔名／大小／SHA-256／秒數亦要同步，不得只更新封面圖或只更新 caption。
 - **界線清楚**：BGM／母帶／封面／`bgmCoverReport.md` 在 T-009 後期（`T-telaPipeline`）；本技能只做發布包、上傳、代理、GitHub 交付。
 
 ## 參考文件
