@@ -245,7 +245,7 @@ def main() -> int:
     parser.add_argument("--tags", default="", help="標籤，逗號或空格分隔")
     parser.add_argument("--platforms", default="douyin,xiaohongshu,wechatChannels,bilibili,youtube,tiktok,instagram", help="平台列表，逗號分隔")
     parser.add_argument("--outDir", type=Path, help="發布包輸出目錄；預設若在專案內則為 <分支目錄>/T-009/publish（舊結構為 <專案>/videos/T-009/publish），否則影片同層 publish/")
-    parser.add_argument("--projectDir", type=Path, help="分支／輸出根目錄（例如 E:/projects/kuFeiShaCharger/alienScience60s）；預設由影片／封面路徑自動推斷")
+    parser.add_argument("--projectDir", type=Path, help="分支／輸出根目錄（例如 D:/projects/kuFeiShaCharger/alienScience60s）；預設由影片／封面路徑自動推斷")
     args = parser.parse_args()
 
     video_path = args.video.resolve()

@@ -1,6 +1,6 @@
 # T-009 GitHub 專案更新指南
 
-> 預設「專案更新模式」：把提示詞所在專案（新目錄結構：`<productSlug>/<videoSlug>/T-007`、`<videoSlug>/T-008`、`<videoSlug>/T-009`；例 `E:/projects/kuFeiShaCharger/alienScience60sV2/T-007`）同步更新到 GitHub 專案倉庫（commit + push）。支援私有倉庫，使用本機同一 GitHub 帳戶的 `gh`／git 認證。
+> 預設「專案更新模式」：把提示詞所在專案（新目錄結構：`<productSlug>/<videoSlug>/T-007`、`<videoSlug>/T-008`、`<videoSlug>/T-009`；例 `D:/projects/kuFeiShaCharger/alienScience60sV2/T-007`）同步更新到 GitHub 專案倉庫（commit + push）。支援私有倉庫，使用本機同一 GitHub 帳戶的 `gh`／git 認證。
 > 舊目錄結構 `videos/T-007`、`videos/T-008`、`videos/T-009` 仍相容：新結構找不到時自動 fallback。
 
 ## 1. 前置條件
@@ -15,7 +15,7 @@
 ```bash
 py -3 s/scripts/uploadGithub.py \
   --repo "fisherlo1995/kuFeiShaCharger" \
-  --projectDir "E:\projects\kuFeiShaCharger\alienScience60sV2" \
+  --projectDir "D:\projects\kuFeiShaCharger\alienScience60sV2" \
   --message "Update T-007/T-008/T-009 artifacts"
 ```
 
