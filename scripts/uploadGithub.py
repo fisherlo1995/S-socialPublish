@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """T-009 GitHub 專案更新工具（繁體中文註釋）
 
-預設「專案更新模式」：把提示詞所在專案（例如 D:/projects/kuFeiShaCharger）的
+預設「專案更新模式」：把提示詞所在專案（例如 E:/projects/kuFeiShaCharger）的
 videos/T-007、videos/T-008、videos/T-009 同步更新到 GitHub 專案倉庫（commit + push）。
 可選「交付模式」：--targetDir 指定資料夾，上傳指定影片／報告／封面／額外檔案。
 
@@ -288,7 +288,7 @@ def main() -> int:
     configure_utf8()
     parser = argparse.ArgumentParser(description="T-009 GitHub 更新：預設同步分支目錄下的 T-007、T-008、T-009（舊結構為 videos/T-00X）到 GitHub；--targetDir 可改用交付模式。")
     parser.add_argument("--repo", required=True, help="GitHub 倉庫 owner/repo 或 URL（例如 fisherlo1995/kuFeiShaCharger 或 /tree/main/alienScience60s）")
-    parser.add_argument("--projectDir", type=Path, help="本機分支／輸出根目錄（例如 D:/projects/kuFeiShaCharger/alienScience60s）；預設由影片／報告路徑推斷")
+    parser.add_argument("--projectDir", type=Path, help="本機分支／輸出根目錄（例如 E:/projects/kuFeiShaCharger/alienScience60s）；預設由影片／報告路徑推斷")
     parser.add_argument("--video", type=Path, help="成片路徑（交付模式必填；專案更新模式僅用於推斷專案）")
     parser.add_argument("--report", type=Path, action="append", help="交付模式：報告檔案或目錄（可重複）")
     parser.add_argument("--cover", type=Path, action="append", help="交付模式：封面圖（可重複）")

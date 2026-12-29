@@ -109,7 +109,7 @@ py -3 s/scripts/hkProxy.py stop
 ```bash
 py -3 s/scripts/uploadGithub.py \
   --repo "https://github.com/<owner>/<repo>/tree/main/<videoSlug>" \
-  --projectDir "D:/projects/<productSlug>/<videoSlug>" \
+  --projectDir "E:/projects/<productSlug>/<videoSlug>" \
   --message "Update T-007/T-008/T-009 artifacts"
 ```
 
