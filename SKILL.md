@@ -127,7 +127,7 @@ node skills\videoSkills\v0-projectsSync\scripts\v0-sync.mjs sync --path "<produc
 ```
 
 `ok:true` 且 `pushed:true` 才算同步成功（附 commit 短碼／commitUrl）；未同步如實報告。
-3. 回覆時把發布報告／發布包連結（`present_files` 或 `computer:///`）給使用者；在對話中（含手機）可直接查看。**同時必須在回覆正文以純文字完整貼出該 T-009 的文案＋Hashtag 清單**（標題、正文全文、5 個 `#` 空格分隔 Hashtag；有繁簡雙版就兩版都列並標明版本；逐字取自 `T-009\copy\copyBrief.json` 的 `variants`），唔可以只給附件／連結或只寫摘要。所有 T-009 專案（包括只做發布包、未上傳）完成回報時都要這樣做。
+3. 回覆時把發布報告／發布包連結（`present_files` 或 `computer:///`）給使用者；在對話中（含手機）可直接查看。**同時必須在回覆正文以 Markdown 格式完整貼出該 T-009 的文案＋Hashtag 清單**（`**標題：**`、`**正文：**` 全文、`**Hashtag：**` 5 個 `#` 空格分隔；有繁簡雙版就兩版都列並標明版本；逐字取自 `T-009\copy\copyBrief.json` 的 `variants`），唔可以只給附件／連結或只寫摘要。所有 T-009 專案（包括只做發布包、未上傳）完成回報時都要這樣做。
 
 ## 重要原則
 
@@ -159,13 +159,13 @@ node skills\videoSkills\v0-projectsSync\scripts\v0-sync.mjs sync --path "<produc
 
 ---
 
-## 2026-12-31 用戶鐵律｜T-009 完成後文案＋Hashtag 清單必須以純文字貼在對話（所有 T9 專案）
+## 2026-12-31 用戶鐵律｜T-009 完成後文案＋Hashtag 清單必須以 Markdown 格式貼在對話（所有 T9 專案）
 
-- 任何 T-009 專案完成（發布包／發布報告／上傳完成／未登入只交付發布包），回覆正文必須**直接以純文字完整貼出**：
-  1. 標題
-  2. 正文全文（逐字、保留段落）
-  3. 5 個 Hashtag 一行、空格分隔、每個帶 `#`
-  4. 有繁簡雙版時，兩版都完整列出並標明「繁體版」「簡體版」
+- 任何 T-009 專案完成（發布包／發布報告／上傳完成／未登入只交付發布包），回覆正文必須**直接以 Markdown 格式完整貼出**：
+  1. `**標題：** <標題>`
+  2. `**正文：**` 下面正文全文（逐字、保留段落）
+  3. `**Hashtag：**` 5 個 Hashtag 一行、空格分隔、每個帶 `#`
+  4. 有繁簡雙版時，用 `## 繁體版`／`## 簡體版` 兩版都完整列出
 - 不可只放 `caption.txt`／`caption.md`／`metadata.json`／`publishManifest.json` 附件，也不可只寫「詳見附件／連結」。
 - 文字必須逐字對應 `T-009\copy\copyBrief.json` 的 `variants[].title`／`caption`／`hashtags.all`（或平台 `metadata.json` 截斷後版本；如平台有截斷，標明原版與平台版）。
 - 成片／封面／BGM／文案修改後重建發布包時，每次回報都要重貼最新完整文字版，不得只說「已更新」。
