@@ -127,7 +127,7 @@ node skills\videoSkills\v0-projectsSync\scripts\v0-sync.mjs sync --path "<produc
 ```
 
 `ok:true` 且 `pushed:true` 才算同步成功（附 commit 短碼／commitUrl）；未同步如實報告。
-3. 回覆時把發布報告／發布包連結（`present_files` 或 `computer:///`）給使用者；在對話中（含手機）可直接查看。
+3. 回覆時把發布報告／發布包連結（`present_files` 或 `computer:///`）給使用者；在對話中（含手機）可直接查看。**同時必須在回覆正文以純文字完整貼出該 T-009 的文案＋Hashtag 清單**（標題、正文全文、5 個 `#` 空格分隔 Hashtag；有繁簡雙版就兩版都列並標明版本；逐字取自 `T-009\copy\copyBrief.json` 的 `variants`），唔可以只給附件／連結或只寫摘要。所有 T-009 專案（包括只做發布包、未上傳）完成回報時都要這樣做。
 
 ## 重要原則
 
@@ -136,6 +136,7 @@ node skills\videoSkills\v0-projectsSync\scripts\v0-sync.mjs sync --path "<produc
 - **網路備援有界線**：只有 `requiresVpn=true` 的海外平台在直連失敗時才走香港通道；國內平台直連；通道只監聽 `127.0.0.1`。
 - **上傳前合規檢查**：依 `publishGuide.md` 檢查廣告法絕對化用語、BGM 授權、AI 生成／商業合作標示、品牌與肖像授權、平台規格；**若最終成片已移除 BGM，所有平台文案／description／metadata 不得殘留任何 BGM 曲名、作者、CC BY attribution 或素材庫來源**；舊 `final_bgm.mp4` 不得作為上傳檔。
 - **版本重建（2026-12-29 fullPowerCharger 教訓）**：T-009 成片由「有 BGM 混音版」改回「無 BGM 超分母版」後，必須重跑 `preparePublish.py` 指向新 `final_master.mp4` 與新封面（如去眼鏡修正版），重建全部平台子目錄；報告與 manifest 的檔名／大小／SHA-256／秒數亦要同步，不得只更新封面圖或只更新 caption。
+- **文案＋Hashtag 文字交付（2026-12-31 用戶鐵律，所有 T-009 專案適用）**：任何 T-009 完成（發布包完成、發布報告、上傳完成或未登入只交付發布包）時，回覆正文必須直接以純文字完整列出：① 標題 ② 正文全文 ③ 5 個帶 `#`、空格分隔的 Hashtag 一行清單；繁簡雙版時兩版都列並標明。不可只交付 `caption.txt`／`metadata.json`／`publishManifest.json` 附件或只說「詳見檔案」；文案有修改並重建發布包後，要重貼新版完整文字。
 - **界線清楚**：BGM／母帶／封面／`bgmCoverReport.md` 在 T-009 後期（`T-telaPipeline`）；本技能只做發布包、上傳、代理、GitHub 交付。
 
 ## 參考文件
